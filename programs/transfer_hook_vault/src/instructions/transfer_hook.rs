@@ -5,10 +5,7 @@ use crate::error::VaultError;
 
 #[derive(Accounts)]
 pub struct TransferHook<'info> {
-    // Accounts 0-3: fixed by the SPL transfer-hook execute interface
-    // Do NOT constrain authority here — index-3 is the transfer authority
-    // (owner or approved delegate), which differs from the token account owner
-    // when a delegate executes the transfer (e.g. during vault withdrawals).
+    
     #[account(token::mint = mint)]
     pub source_token: InterfaceAccount<'info, TokenAccount>,
     pub mint: InterfaceAccount<'info, Mint>,
